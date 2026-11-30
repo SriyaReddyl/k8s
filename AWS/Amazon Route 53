@@ -1,0 +1,527 @@
+# What is Route 53?
+AWS-managed DNS and domain registration service
+
+# Its primary responsibilities are:
+
+1. Domain registration.
+2. DNS management.
+3. Routing traffic to applications.
+4. Health checks and DNS-based failover.
+5. Private DNS resolution inside VPCs.
+
+# Why is it called Route 53?
+- Route refers to routing internet traffic using DNS.
+- 53 refers to port 53, the standard DNS port.
+
+TCP is also used for certain DNS operations, including larger responses and zone transfers in DNS generally.
+
+# Important: Route 53 does not replace an Application Load Balancer. It decides which DNS answer to return; the load balancer distributes actual application traffic.
+
+# Main components of Route 53
+1. Domain Registration
+Registers a domain name such as myapp.com.
+
+2. Hosted Zones
+Stores DNS records for your domain.
+
+3. DNS Records
+Defines how domain names resolve.
+
+4. Health Checks
+Monitors endpoints and helps DNS make failover decisions.
+
+5. Routing Policies
+Determines which DNS response is returned to users.
+
+*** Domain Registration ***
+A domain is your application's internet name.
+You can register domains using Route 53.
+
+After registration, you can manage its DNS records through Route 53.
+
+But remember these are two separate things:
+- Domain registration = Ownership/registration of the domain.
+- DNS hosting = Management of DNS records.
+
+- You can register a domain with GoDaddy or another registrar and still use Route 53 to manage its DNS.
+
+Domain registered:
+GoDaddy
+
+DNS hosting:
+AWS Route 53
+
+# How does that work?
+
+Your registrar needs to point the domain's authoritative name servers to Route 53.
+
+This is called NS delegation.
+
+*** Hosted Zones ***
+A hosted zone is a container that stores DNS records for a domain.
+
+- Suppose you own:
+myapp.com
+
+- You create a hosted zone in Route 53:
+myapp.com
+
+Inside this hosted zone, you can create records such as:
+myapp.com
+www.myapp.com
+api.myapp.com
+dev.myapp.com
+test.myapp.com
+
+# There are two types of hosted zones.
+
+- Public Hosted Zone
+A public hosted zone contains DNS records that can be resolved over the public internet.
+
+You create a public hosted zone for myapp.com and configure a DNS record pointing to the load balancer.
+
+Now users can access your application using your domain.
+
+- Private Hosted Zone
+A private hosted zone is used for DNS resolution inside associated VPCs.
+
+Example:
+
+Your organization has:
+Production VPC
+Development VPC
+Testing VPC
+
+You want internal services to communicate using private DNS names.
+database.internal
+redis.internal
+api.internal
+
+These names should not be publicly accessible.
+
+db.internal.company.com
+redis.internal.company.com
+api.internal.company.com
+
+Only resources in associated VPCs, using the appropriate VPC DNS resolution, can resolve these private records.
+
+
+*** DNS Record Types ***
+
+DNS RECORD TYPES
+
+1. A (Address Record)
+   Definition: Maps a domain name to an IPv4 address.
+   Example: app.com → 13.201.45.100
+
+2. AAAA (IPv6 Address Record)
+   Definition: Maps a domain name to an IPv6 address.
+   Example: app.com → 2406:da1a::100
+
+3. CNAME (Canonical Name)
+   Definition: Maps one domain name to another domain name.
+   Example: www.app.com → app.com
+
+4. ALIAS (Route 53 Alias)
+   Definition: AWS Route 53 feature that points a domain to supported AWS resources or another record.
+   Example: app.com → ALB DNS name
+
+5. MX (Mail Exchange)
+   Definition: Specifies the mail servers responsible for receiving emails for a domain.
+   Example: app.com → mail.app.com
+
+6. TXT (Text Record)
+   Definition: Stores text information, commonly used for domain verification and email security.
+   Example: app.com → "v=spf1 include:example.com ~all"
+
+7. NS (Name Server)
+   Definition: Specifies the authoritative name servers for a domain.
+   Example: app.com → ns-123.awsdns-45.com
+
+8. SOA (Start of Authority)
+   Definition: Stores administrative information about a DNS zone, including its primary name server and serial number.
+   Example: app.com → ns-123.awsdns-45.com
+
+9. SRV (Service Record)
+   Definition: Specifies the hostname and port number of a particular service.
+   Example: _sip._tcp.app.com → server.app.com:5060
+
+10. PTR (Pointer Record)
+    Definition: Maps an IP address back to a domain name (Reverse DNS lookup).
+    Example: 13.201.45.100 → app.com
+
+11. CAA (Certification Authority Authorization)
+    Definition: Specifies which Certificate Authorities are allowed to issue SSL/TLS certificates for a domain.
+    Example: app.com → 0 issue "letsencrypt.org"
+
+
+QUICK MEMORY TRICK FOR INTERVIEWS
+
+A       → IPv4
+AAAA    → IPv6
+CNAME   → Domain to Domain
+ALIAS   → Domain to AWS Resource
+MX      → Email
+TXT     → Text / Verification
+NS      → Name Servers
+SOA     → Zone Information
+SRV     → Service + Port
+PTR     → Reverse DNS
+CAA     → Certificate Authority
+
+
+IMPORTANT AWS INTERVIEW POINTS
+
+1. A and AAAA records map domains to IP addresses.
+2. CNAME cannot be used at the zone apex (app.com).
+3. Route 53 Alias can be used at the zone apex and can point to supported AWS resources like ALB and CloudFront.
+4. NS and SOA records are automatically created when you create a hosted zone in Route 53.
+
+NOTE:
+Alias is an AWS-specific feature, not a standard DNS record type.
+
+# TTL in DNS
+TTL is an important DNS concept.
+
+TTL determines how long a DNS resolver can cache a DNS response before it should query again.
+
+www.myapp.com → 13.201.45.100
+TTL = 300 seconds
+
+This means DNS resolvers can cache that answer for 300 seconds (5 minutes).
+
+Now imagine you change the IP address:
+Old IP: 13.201.45.100
+New IP: 15.206.22.100
+
+Some users may continue receiving the old cached IP until their cached DNS answer expires.
+Common TTL values
+TTL	   Duration	   Use case
+60	   1 minute	   Frequent changes
+300	   5 minutes   Applications with possible changes
+3600   1 hour	   Relatively stable DNS
+86400  24 hours	   Very stable records
+
+*** Route 53 Routing Policies ***
+
+Routing policies determine which DNS response Route 53 returns when users request your domain.
+
+Imagine you have multiple application servers or AWS regions.
+
+You want to control how users are directed to them.
+
+Route 53 provides several routing policies.
+
+# Simple Routing Policy
+This is the basic routing policy.
+You create a DNS record that points to one resource.
+
+www.myapp.com
+       |
+       v
+13.201.45.100
+
+When users request your domain, Route 53 returns that IP address.
+
+Use case:
+- A simple website.
+- One application endpoint.
+- A basic DNS configuration.
+
+# Weighted Routing Policy
+Imagine you have two application versions.
+Version 1 → 13.201.45.100
+Version 2 → 15.206.22.100
+
+You want:
+- 90% of DNS responses to go to Version 1.
+- 10% of DNS responses to go to Version 2.
+This is called weighted routing.
+
+Configuration:
+Record	Destination	Weight
+Record 1	Server 1	90
+Record 2	Server 2	10
+
+Total weight:
+90 + 10 = 100
+
+Route 53 distributes DNS responses proportionally to the weights.
+
+The key point is that Route 53 weighted routing controls how often Route 53 hands out each answer to DNS queries, not how many HTTP requests end up at each server. Those two things can diverge.
+
+- Once a client gets a DNS answer, it doesn't ask again for every request. It caches the answer for the TTL (time to live). During that time, every HTTP request goes to the same server.
+
+*** Latency-Based Routing Policy ***
+magine your application is deployed in three AWS regions.
+Mumbai region   → ap-south-1
+Singapore       → ap-southeast-1
+US region       → us-east-1
+
+A user in India should ideally access the region that provides the lowest network latency.
+
+Route 53 uses AWS latency measurements to select a suitable region.
+
+Use cases:
+- Global applications.
+- Multi-region deployments.
+- Better user experience.
+- Reduced network latency.
+Important: Latency routing is based on measured network latency, not simply geographical distance
+
+# Failover Routing Policy
+This is one of the most important production use cases.
+Imagine your primary application is running in Mumbai.
+Your backup application is running in Singapore.
+
+What happens if the Mumbai application becomes unavailable?
+You want users to access Singapore automatically.
+That's where failover routing comes in.
+
+Route 53 uses health checks to monitor the primary endpoint
+
+Primary healthy
+      |
+      v
+Route 53 returns Mumbai
+
+Failure condition:
+Primary unhealthy
+      |
+      v
+Route 53 returns Singapore
+
+Important: Failover DNS does not copy data or synchronize databases. Your secondary environment must already be ready, and DNS caching can delay the change experienced by clients.
+
+# Geolocation Routing Policy
+Geolocation routing sends users to different endpoints based on their geographical location.
+
+For example:
+India users  → India server
+USA users    → USA server
+UK users     → UK server
+
+Use cases:
+- Region-specific content.
+- Regulatory requirements.
+- Localized applications.
+- Country-specific websites.
+
+Difference between latency and geolocation:
+Latency routing	             Geolocation routing
+Based network latency	  Based user geographic location
+Find low-latency endpoint Finds location-matching endpoint
+Network performance       Location focused
+
+# Geoproximity Routing Policy
+Geoproximity routing directs traffic based on the geographical location of users and resources
+
+You can also configure a parameter called Bias.
+
+Bias adjusts the geographical area from which traffic is directed to a particular resource.
+
+Example:
+Mumbai region
+     |
+     v
+Normally handles nearby users
+
+Increase its positive bias:
+Mumbai region
+     |
+     v
+Can attract users from a larger geographical area
+
+Decrease its bias:
+Mumbai region
+     |
+     v
+Can attract users from a smaller geographical area
+
+This policy uses Route 53 Traffic Flow for configuration.
+
+Use cases:
+- Geographic traffic distribution.
+- Controlling regional traffic.
+- Global applications.
+
+# Multi-Value Answer Routing Policy
+magine you have multiple healthy application endpoints.
+Server 1 → Healthy
+Server 2 → Healthy
+Server 3 → Unhealthy
+
+Route 53 can return multiple healthy IP addresses in response to a DNS query.
+
+It can return up to eight healthy records for a query.
+
+Use cases:
+- Simple DNS-level distribution.
+- Multiple independent endpoints.
+- Basic availability improvements.
+
+Important: Multi-value answer routing is not a replacement for a load balancer. It returns multiple DNS answers, and clients decide which address to use.
+
+# IP-Based Routing Policy
+This policy directs traffic based on the IP address ranges of users.
+
+You configure IP-based routing using CIDR collections.
+
+IP range 1 → Mumbai endpoint
+IP range 2 → Singapore endpoint
+
+Use cases:
+- Corporate network routing.
+- ISP-specific routing.
+- Applications with known client IP ranges.
+
+*** Route 53 Health Checks ***
+ealth checks allow Route 53 to monitor whether an endpoint is healthy.
+
+Imagine:
+Application URL:
+https://myapp.com/health
+
+Route 53 can periodically check this endpoint.
+
+If the endpoint is healthy:
+Status = Healthy
+
+If the endpoint fails:
+Status = Unhealthy
+
+# Types of health checks
+
+- Endpoint health checks
+Route 53 checks an endpoint using supported protocols:
+- HTTP
+- HTTPS
+- TCP
+Example:
+https://myapp.com/health
+You can configure the expected response string for HTTP/HTTPS health checks
+
+- Calculated health checks
+These combine the results of multiple child health checks.
+
+Example:
+Application 1 ── Healthy
+Application 2 ── Healthy
+Application 3 ── Unhealthy
+          |
+          v
+Calculated health check
+
+You can configure logic such as requiring a minimum number of healthy child checks.
+
+- CloudWatch alarm health checks
+
+You can use CloudWatch alarms to determine the health of resources or application metrics that cannot be adequately monitored through a direct endpoint check.
+
+Your application runs on EC2 behind an ALB.
+
+You can monitor the ALB endpoint or an application health endpoint and use its health status in a failover routing configuration.
+
+- One important limitation: a health check of an endpoint doesn't automatically understand whether your entire application is healthy. Your health endpoint must check the dependencies that matter.
+
+*** Route 53 Resolver ***
+Route 53 is not just for public internet DNS.
+
+It also supports DNS resolution inside AWS VPCs and between AWS and on-premises networks.
+
+This is where Route 53 Resolver comes in.
+
+By default, AWS provides DNS resolution for VPC resources through the VPC's Amazon-provided DNS resolver.
+
+EC2 instance
+     |
+     v
+Route 53 Resolver
+     |
+     v
+Private DNS records
+
+# Inbound Resolver Endpoint
+Imagine your company has an office/on-premises data center.
+
+On-premises servers
+       |
+       |
+       v
+AWS VPC
+
+Your on-premises servers need to resolve private DNS records inside AWS.
+
+You create an inbound Resolver endpoint.
+On-premises DNS server
+          |
+          v
+Inbound Resolver Endpoint
+          |
+          v
+AWS Route 53 Resolver
+          |
+          v
+Private Hosted Zone
+
+On-premises DNS queries can enter AWS to resolve private DNS names.
+
+# Outbound Resolver Endpoint
+Now imagine the reverse situation.
+
+Your EC2 instances need to resolve DNS records hosted in your on-premises network.
+
+You create an outbound Resolver endpoint.
+
+EC2 instance
+     |
+     v
+Route 53 Resolver
+     |
+     v
+Outbound Resolver Endpoint
+     |
+     v
+On-premises DNS server
+
+# Resolver Rules
+Resolver rules control where DNS queries should go.
+
+For example:
+company.local
+
+You can configure a forwarding rule:
+Domain: company.local
+Target: On-premises DNS server
+
+Whenever an associated VPC receives a query for company.local, it can forward that query to the configured DNS server through an outbound Resolver endpoint.
+
+This is especially useful for hybrid cloud architectures.
+
+----------------------------------------------------------
+
+            Real Production Example
+
+User opens:
+https://www.company.com
+
+- Step 1: DNS resolution
+Route 53 receives a DNS query through the DNS resolver and returns the Alias target for your ALB.
+
+- Step 2: Application Load Balancer
+The browser connects to the ALB.
+
+- Step 3: EC2
+The ALB forwards the HTTP/HTTPS request to healthy EC2 instances.
+
+- Step 4: Application
+Your application processes the request.
+
+- Step 5: Database
+The application communicates with RDS.
+
+- Step 6: Monitoring
+CloudWatch monitors infrastructure and application metrics.
+
+
+

@@ -1,0 +1,14 @@
+# AWS Control Tower :
+
+It is an AWS service that helps organizations set up, manage, and govern multiple AWS accounts centrally using predefined security, compliance, and operational best practices.
+
+Imagine your company has 20 AWS accounts used by different teams. Instead of configuring security, permissions, logging, and monitoring separately in every account, AWS Control Tower helps you manage them from one central place.
+
+Without Control Tower, administrators must configure security policies, IAM permissions, CloudTrail, logging, and other settings individually.
+
+With Control Tower, you can establish centralized governance across these accounts.
+
+# Important components of AWS Control Tower
+
+1. Landing Zone
+

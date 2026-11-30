@@ -1,0 +1,76 @@
+# PII
+PII = Personally Identifiable Information
+
+Any data that can identify a specific person, alone or combined with other data
+
+Examples: name, email, phone number, home address, Aadhaar/SSN/passport number, credit card number, date of birth, IP address, medical records
+
+# Why it matters in S3
+
+1. S3 often stores files like customer data, logs, CSVs, backups, and documents
+2. These files can contain PII without anyone realizing it
+3. Exposed PII can lead to data breaches, legal penalties (GDPR, HIPAA, DPDP Act), and loss of trust
+
+# How AWS detects PII in S3: Amazon Macie
+
+1. amazon Macie is the AWS service that automatically discovers and classifies sensitive data (PII) in S3 buckets
+
+2. Uses machine learning and pattern matching to find things like names, credit card numbers, and passport numbers
+
+3. Generates findings that show which bucket and object contains PII
+
+4. Gives a bucket inventory showing which buckets are public, unencrypted, or shared
+
+5. Can send findings to Security Hub and EventBridge for alerts and automated actions
+
+# How to protect PII in S3
+
+✅ Block Public Access on buckets
+✅ Encrypt data at rest (SSE-S3, SSE-KMS) and in transit (HTTPS)
+✅ Least privilege access using IAM policies and bucket policies
+✅ Enable versioning and logging (S3 server access logs, CloudTrail data events)
+✅ Use Macie to scan and monitor for sensitive data
+✅ S3 Object Lambda to redact or mask PII for certain users
+❌ Don't store PII in public buckets
+❌ Don't leave PII unencrypted
+
+1. ShopEasy stores customer order CSVs in an S3 bucket
+The files contain names, phone numbers, and card numbers
+
+2. They enable Amazon Macie, which scans the bucket and flags the files as containing PII
+
+3. Macie sends an alert, and the team encrypts the bucket, restricts access, and removes unneeded sensitive data
+
+
+# Exam Tricks
+1. Question says "discover / identify PII in S3" → Amazon Macie
+2. Question says "mask or redact PII when retrieving" → S3 Object Lambda
+3. Question says "encrypt PII" → SSE-KMS
+
+
+# How EventBridge Sends Macie PII Alerts
+1. Macie scans S3 and generates a finding (e.g., SensitiveData:S3Object/Personal)
+
+2. Macie automatically publishes every finding as an event to Amazon EventBridge (default event bus)
+
+3. You create an EventBridge rule that matches those events
+The rule sends matching events to a target (SNS, Lambda, etc.)
+
+# Sample event pattern (all Macie findings)
+{
+  "source": ["aws.macie"],
+  "detail-type": ["Macie Finding"]
+}
+
+# Sample pattern (only PII findings with high severity)
+{
+  "source": ["aws.macie"],
+  "detail-type": ["Macie Finding"],
+  "detail": {
+    "type": [{ "prefix": "SensitiveData:S3Object" }],
+    "severity": {
+      "description": ["High"]
+    }
+  }
+}
+

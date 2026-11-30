@@ -1,0 +1,55 @@
+# What is a DDoS attack?
+
+Distributed Denial of Service: many sources flood your application with traffic to make it unavailable to real users
+
+# AWS Shield
+
+1. AWS's dedicated DDoS protection service
+2. Shield Standard
+Free, automatically enabled for all AWS customers
+Protects against common Layer 3/4 attacks (SYN floods, UDP floods, reflection attacks)
+3. Shield Advanced
+Paid (per-organization subscription)
+Protects EC2, ELB, CloudFront, Route 53, Global Accelerator, Elastic IPs
+Near real-time attack visibility and detailed diagnostics
+24/7 access to the Shield Response Team (SRT)
+Cost protection: credits for scaling charges caused by a DDoS attack
+Can integrate with AWS WAF for automatic Layer 7 mitigation
+
+# AWS WAF (Web Application Firewall)
+
+1. Protects against Layer 7 (application layer) attacks such as HTTP floods
+2. Rate-based rules block IPs sending too many requests
+3. Can filter by IP, geography, headers, and request patterns
+4. Attaches to CloudFront, ALB, API Gateway, AppSync
+
+# Amazon CloudFront
+
+1. A CDN that absorbs traffic at edge locations
+2. Spreads the load globally so attacks don't reach your origin servers
+
+# Amazon Route 53
+
+1. Globally distributed DNS with built-in resilience against DNS-based DDoS
+2. Shield protects it automatically
+
+# AWS Global Accelerator
+
+1. Routes traffic through the AWS edge network and hides your origin endpoints
+
+Supporting services (for monitoring and alerts)
+
+1. Amazon CloudWatch: metrics and alarms (e.g., DDoSDetected metric from Shield Advanced)
+2. AWS Firewall Manager: centrally manages Shield Advanced and WAF rules across accounts
+3. Amazon GuardDuty: detects suspicious network activity and threats
+4. VPC Flow Logs: analyze traffic patterns
+
+# Exam tricks
+
+"Proactive engagement"/"Shield Response Team" → Shield Advanced
+"Managed DDoS protection" → Shield
+"Layer 7 / rate-based rules" → WAF (but only a partial answer for DDoS)
+Config = compliance, GuardDuty = threats, Shield = DDoS
+
+*** Proactive engagement is feature of Shield Advanced ***
+

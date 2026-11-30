@@ -1,0 +1,48 @@
+1. IAM Identity Center is a central, organization-level service, not a per-account service
+
+2. It sits on top of AWS Organizations and manages access to all member accounts from one place
+
+3. Users and groups live in one central directory, not inside individual accounts
+
+4. Create users once, centrally in IAM Identity Center
+
+# ShopEasy uses AWS Organizations with 4 accounts: Dev, Test, Prod, Security
+IAM Identity Center is enabled in the management account
+Two teams: Developers (5 people) and Administrators (2 people)
+
+# Step 1: Create users once (centrally)
+
+Create users like rahul, priya, arjun in IAM Identity Center
+No separate users in Dev, Test, or Prod accounts
+
+# Step 2: Create groups
+
+Developers-Group: rahul, priya, arjun
+Admins-Group: sneha, vikram
+
+# Step 3: Create permission sets
+
+DeveloperAccess: includes policies for EC2, S3, Lambda, CloudWatch (limited, no IAM or billing)
+AdminAccess: includes AdministratorAccess policy (full access)
+
+# Step 4: Assign groups to accounts with permission sets
+
+Group	             Account	         Permission Set
+Developers-Group	  Dev	             DeveloperAccess
+Developers-Group	  Test	             DeveloperAccess
+Developers-Group	  Prod	ReadOnlyAccess (a separate lim)
+Admins-Group	  Dev, Test, Prod, Security	AdminAccess
+
+# What AWS does automatically
+
+Identity Center creates IAM roles in each assigned account (e.g., AWSReservedSSO_DeveloperAccess_xxxx)
+Users sign in through the AWS access portal and pick the account and role they need
+
+# A new developer, Ananya, joins ShopEasy
+
+With Option 3 (correct approach):
+
+Create user ananya in Identity Center
+Add her to Developers-Group
+Done. She automatically gets Dev, Test, and Prod access with the right permissions
+
