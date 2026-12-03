@@ -1,0 +1,55 @@
+etcd is an MVCC (multi-version concurrency control) store, so it keeps historical versions of keys rather than overwriting them
+
+Every write, update, or delete increments a cluster-wide revision counter.
+Each change is stored as a new revision of the key. The old value stays until it is compacted.
+A delete doesn't remove anything immediately. It writes a tombstone revision.
+You can read an old value with etcdctl get <key> --rev=<N>, and watches can replay from an old revision.
+
+- member/snap/db
+The bbolt (BoltDB) backend file. All key revisions live here, keyed by revision number.
+
+- member/wal/
+Write-ahead log of Raft entries, used for durability and crash recovery.
+
+- member/snap/*.snap
+Raft snapshots, used to trim the WAL and bring lagging members up to date.
+
+# How old versions get removed
+
+etcd MVCC revisions and compaction
+
+- etcdctl get name --rev=1
+The --rev=1 flag tells etcd:
+Retrieve the key name using the historical state of the database at revision 1.
+
+etcd maintains a revision number for its key-value store. Revisions advance as the store changes.
+
+For example, imagine this sequence:
+Operation	Key	    Value	Revision
+Create	    name	Sriya	    1
+Create	    city	Hyderabad	2
+Update	    name	DevOps	    3
+Create	    team	Platform	4
+Update	    city	Bangalore	5
+
+At revision 5, the latest state is:
+name = DevOps
+city = Bangalore
+team = Platform
+
+Think of revisions as database history
+
+Revision 1 → Revision 2 → Revision 3 → Revision 4 → Revision 5
+
+Compaction removes older historical records that etcd no longer needs to retain for revision-based reads.
+
+# What is compaction?
+
+Compaction is the process of removing old historical versions of keys from etcd's MVCC history.
+
+It does not mean the entire database is deleted. It cleans up historical revisions while preserving the current key-value state.
+
+# Suppose etcd performs compaction at revision 3.
+It basically says:
+I no longer need to keep the historical versions up to revision 3 for historical queries. I will clean up that old history.
+

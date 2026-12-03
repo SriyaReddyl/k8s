@@ -1,0 +1,221 @@
+🚀 Accenture DevOps Interview Experience 
+Last month, a friend of mine attended a DevOps interview with Accenture. 
+Sharing the questions asked across the technical rounds to help fellow DevOps engineers prepare for their upcoming interviews.
+🔹Interview Questions Asked :
+How do you spend your day-to-day activities as a DevOps Engineer?
+What is a NAT Gateway? 
+Explain a practical use case  What are the prerequisites before upgrading a Kubernetes cluster?
+What is a Pod Disruption Budget (PDB)?Write a shell script to calculate the factorial of a number ?
+Explain the VPC architecture used in your project ?
+How is your CI/CD pipeline designed ?
+Which security tools are integrated into your pipeline?How do you manage pipeline configurations and permissions?
+Design a basic CI/CD pipeline for a microservices application ?
+What is a multi-stage Docker build, and why is it used ?
+What are Kubernetes manifest files? 
+What is Ansible Vault ?
+How do you build a highly available Kubernetes cluster ?
+Which monitoring tools have you used?
+How do you troubleshoot CrashLoopBackOff and ImagePullBackOff errors?
+Write or explain a Terraform script to create a VPC ?
+How many objects can an Amazon S3 bucket store?
+What is the difference between IAM Roles and IAM Policies?
+What are artifacts in CI/CD?
+What are SATS and DATS?
+How do you troubleshoot CI/CD pipeline failures?
+What are Ansible Roles?
+
+
+GitLab CI/CD
+
+1. Difference between Continuous Integration, Continuous Delivery, and Continuous Deployment?
+2. Explain your current CI/CD pipeline flow.
+3. What are the stages in your CI/CD pipeline?
+4. What problems does your CI/CD pipeline solve?
+5. How do you troubleshoot and resolve pipeline failures?
+6. Describe a GitLab pipeline failure and how you fixed it.
+7. Which Git branching strategy do you use?
+8. How do you manage Git branches?
+9. Do you use any backup/recovery before deleting stale branches?
+10. Explain your code review and merge approval process.
+11. Difference between Git Merge and Git Rebase? When do you use each?
+12. What is Git?
+13. Difference between Declarative and Scripted Pipelines in Jenkins?
+
+Terraform
+
+1. Why is Terraform used?
+2. Advantages over manual infrastructure provisioning?
+3. Experience with Terraform modules?
+4. How do you manage Terraform state files?
+5. Challenges faced in Terraform and how you resolved them?
+
+Docker
+
+1. What is Docker and why is it used?
+2. Difference between ENTRYPOINT and CMD?
+3. Difference between Docker images and containers?
+4. What are multi-stage builds?
+5. How do you reduce Docker image size and why?
+6. How do you optimize Docker images for performance and security?
+7. Explain the Dockerfile creation process.
+
+Kubernetes (K8s)
+
+1. What is Kubernetes and why is it used?
+2. Explain Kubernetes architecture.
+3. Difference between ConfigMap and Secret?
+4. Explain Kubernetes configuration changes/deployments you handled.
+5. How do you troubleshoot pod issues?
+6. Difference between Deployment, StatefulSet, and DaemonSet?
+7. How do you manage scaling and high availability?
+
+AWS
+
+1. Which AWS services have you worked with?
+2. What AWS improvements or changes have you implemented?
+3. Explain your experience with EC2, S3, IAM, and VPC.
+4. How do you monitor applications and infrastructure?
+5. Have you worked on AWS cost optimization?
+
+Monitoring & Ticketing
+
+1. Which monitoring tools do you use?
+2. How do you monitor application and infrastructure health?
+3. Experience with Prometheus, Grafana, CloudWatch, or ELK Stack?
+4. Which ticketing tool do you use?
+5. How do you handle production incidents and escalations?
+
+Shell Scripting & Linux
+
+1. Which Linux commands do you use regularly?
+2. What automation tasks have you implemented using shell scripting?
+3. Are your scripts used by the team? Explain their impact.
+4. How do you troubleshoot Linux server issues?
+5. Explain a shell script you developed for a real-time problem
+
+
+☁️ AWS Core
+EKS architecture and main components
+How apps (DB + web) communicate inside EKS
+Types of load balancers
+Scaling concepts and where to attach scaling configs
+Internet Gateway vs NAT Gateway
+Subnets and private subnet connectivity (NAT deep dive)
+Route 53, DNS, and routing policies
+CloudFront edge locations
+S3 lifecycle policies for cost optimization
+Lambda trigger on S3 upload
+EBS vs EFS + what happens to EBS on EC2 termination
+Spot/right-sizing EC2 for batch jobs
+CloudWatch for EC2/VPC troubleshooting
+
+🛠️ IaC & CI/CD
+Terraform commands, backends, and modules
+Write a Terraform block to create an EC2 instance (live)
+Jenkins pipeline creation experience
+Canary vs Blue-Green deployment
+
+🐍 Python
+List vs tuple difference
+List comprehension + a short coding exercise (live)
+
+📌 Experience-Based
+Work with RDS
+Serverless / Lambda usage
+Overall it was well-rounded — fundamentals, architecture, hands-on IaC, and some quick coding. No surprises, but depth was tested on almost every topic.
+
+🔹 Round 1: Technical Screening
+1. How does pod-to-pod networking work in Kubernetes?
+2. ReplicaSet versus Deployment versus StatefulSet.
+3. Canary versus rolling versus blue-green deployment.
+4. What are Terraform workspaces and when do you use them?
+5. How do you handle configuration drift?
+6. TCP versus UDP, with a real example.
+
+🔹 Round 2: In-depth Technical
+7. How would you secure a CI/CD pipeline end to end?
+8. How do you set up centralized logging for microservices?
+9. What is the purpose of Helm charts, and how do you template values?
+10. How do you clear a stuck Terraform state lock safely?
+11. A node goes NotReady. Walk through your checks.
+12. How do you design monitoring with Prometheus and Grafana?
+
+
+#AWS & #Azure Cloud
+
+3. How would you design a secure three-tier application architecture using VPC, public/private subnets, ALB, EC2 and RDS?
+4. Your EC2 instance is healthy according to AWS status checks, but the hosted application is unresponsive. What would you investigate?
+5. How would you configure IAM roles and policies to allow an application to access S3 without storing AWS access keys?
+6. Your Auto Scaling Group keeps launching and terminating EC2 instances repeatedly. How would you investigate?
+
+#Kubernetes
+
+9. Explain the complete sequence of events when you execute "kubectl apply -f deployment.yaml".
+10. Your Deployment specifies five replicas, but only three pods are available. How would you identify the cause?
+11. How would you differentiate between a Kubernetes Service connectivity issue and an Ingress routing issue?
+12. Your pod enters ImagePullBackOff even though the Docker image exists in the private container registry. What would you investigate?
+13. How does Kubernetes handle application recovery when a worker node unexpectedly becomes unavailable?
+14. Your application requires configuration changes without rebuilding the container image. How would you manage this using ConfigMaps and Secrets?
+
+#Terraform
+
+24. Explain the Terraform workflow from writing infrastructure code to provisioning AWS resources.
+25. What is the difference between "terraform plan", "terraform apply", "terraform refresh" and "terraform import"?
+26. You need to create identical infrastructure for Dev, QA and Production with different configurations. How would you structure the Terraform code?
+27. Your Terraform execution fails because the remote state is locked. How would you troubleshoot and safely resolve it?
+28. How would you use Terraform modules to provision reusable VPC, EC2 and EKS infrastructure?
+
+#RealTimeProductionTroubleshooting
+
+45. Your application is accessible through the internal Kubernetes Service but not through the public domain. How would you troubleshoot the complete request path?
+46. After a new deployment, application response time increases significantly, but no errors appear in the pipeline. How would you identify the cause?
+47. A CI/CD pipeline deploys an application successfully, but the Kubernetes deployment reports unavailable replicas. What would you check?
+
+
+• 𝐋𝐢𝐧𝐮𝐱 & 𝐍𝐞𝐭𝐰𝐨𝐫𝐤𝐢𝐧𝐠
+1. Explain the complete request flow from a browser to a Kubernetes pod.
+2. Difference between TCP and UDP. Where have you used each?
+3. How does DNS resolution work internally?
+4. How would you debug high CPU, memory, or disk utilization on a Linux server?
+5. Explain Load Balancer, Reverse Proxy, and Ingress with real examples.
+
+• 𝐃𝐨𝐜𝐤𝐞𝐫 & 𝐊𝐮𝐛𝐞𝐫𝐧𝐞𝐭𝐞𝐬
+1. What happens internally when you run docker run?
+2. Difference between CMD and ENTRYPOINT.
+3. Why is a pod stuck in CrashLoopBackOff? How would you debug it?
+4. Difference between Deployment, StatefulSet, DaemonSet, and Job.
+5. Readiness Probe vs Liveness Probe.
+6. Kubernetes pods are Running but users receive 503 errors. What will you check?
+7. How does Kubernetes Service Discovery work?
+8. Explain ConfigMaps and Secrets. How do you manage them across environments?
+
+• 𝐂𝐈/𝐂𝐃
+1. Explain your CI/CD pipeline from code commit to production.
+2. How do you implement zero-downtime deployments?
+3. How would you optimize a pipeline that takes 25 minutes to complete?
+4. How do you implement rollback if deployment fails?
+5. How do you manage secrets securely in CI/CD pipelines?
+
+• 𝐓𝐞𝐫𝐫𝐚𝐟𝐨𝐫𝐦 & 𝐂𝐥𝐨𝐮𝐝
+1. How does Terraform state locking work?
+2. Difference between count and for_each.
+3. How do you migrate Terraform state without recreating resources?
+4. What is Terraform Drift? How do you detect it?
+5. Explain your Terraform module structure for multiple environments.
+6. Difference between IAM Roles and IAM Policies.
+7. Explain VPC, Subnets, NAT Gateway, and Internet Gateway.
+
+• 𝐌𝐨𝐧𝐢𝐭𝐨𝐫𝐢𝐧𝐠 & 𝐓𝐫𝐨𝐮𝐛𝐥𝐞𝐬𝐡𝐨𝐨𝐭𝐢𝐧𝐠
+1. Difference between logs, metrics, and traces.
+2. How do you investigate a sudden spike in application latency?
+3. Explain your monitoring and alerting strategy.
+4. Walk me through a production issue you resolved.
+
+• 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 & 𝐏𝐫𝐨𝐝𝐮𝐜𝐭𝐢𝐨𝐧
+1. How do you secure container images before deployment?
+2. How do you implement RBAC in Kubernetes?
+3. How do you manage secrets in production?
+4. How would you design a disaster recovery strategy?
+5. How do you reduce cloud costs without affecting availability?
+6. Explain one challenging production incident and how you resolved it.
+
