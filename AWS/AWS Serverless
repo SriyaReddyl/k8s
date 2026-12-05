@@ -1,0 +1,252 @@
+Serverless is a cloud computing model where Cloud Provider manages the underlying infrastructure, such as servers, operating systems, scaling, and availability.
+
+You don't need to create, manage, or maintain EC2 instances.
+
+You only focus on deploying your application code or services.
+
+Important: Serverless doesn't mean there are no servers. It means AWS manages the servers for you.
+
+# Important AWS Serverless Services
+
+AWS Lambda
+Amazon API Gateway  
+Amazon S3  
+Amazon DynamoDB  
+Amazon EventBridge  
+Amazon SQS  
+Amazon SNS
+AWS Step Functions  
+AWS Fargate  
+
+# ECS/EKS with Fargate is also considered serverless compute because you don't manage the underlying servers.
+
+# Serverless vs Microservices
+These are not the same.
+- Microservices: Application architecture where an application is divided into smaller independent services.
+- Serverless: Execution and infrastructure model where the cloud provider manages the infrastructure.
+You can build microservices using AWS Lambda.
+
+Lambda	        Run code
+API Gateway	    Create APIs
+S3	            Object storage
+DynamoDB	    NoSQL database
+EventBridge	    Event routing
+SQS	            Message queue
+SNS	            Notifications
+Step Functions	Workflow orchestration
+Fargate	        Serverless containers
+AppSync	        Managed GraphQL APIs
+Cognito	        User authentication
+AWS SAM	        Serverless app development and deployment
+CloudWatch	    Monitoring and logs
+IAM	            Access management
+
+# What is a cold start?
+The additional initialization time when Lambda creates a new execution environment before processing a request.
+
+# Can Lambda run continuously for 24 hours?
+No. AWS Lambda has a maximum execution timeout of 15 minutes per invocation.
+------------------------------------------------------------
+1. AWS Lambda
+Run application code without provisioning or managing servers
+
+AWS Lambda is a serverless compute service that allows you to execute code in response to events.
+
+Normally, when deploying an application on EC2:
+1. Create an EC2 instance.
+2. Install an operating system.
+3. Install the required runtime.
+4. Deploy your application.
+5. Configure scaling and monitoring.
+6. Maintain the server.
+With Lambda, you upload your code, configure its trigger and AWS manages the underlying compute infrastructure.
+
+Suppose you have an application where users upload profile pictures.
+
+Whenever a user uploads a picture, you want to:
+- Resize the image.
+- Compress it.
+- Generate a thumbnail.
+- Store the processed image.
+Instead of maintaining a continuously running server, you can execute a Lambda function whenever an image is uploaded.
+
+Event occurs
+S3 upload / API request / SQS message
+
+AWS Lambda
+Creates or reuses an execution environment
+
+Execute application code
+Python / Java / Node.js / .NET
+
+Return result / perform an action
+Save data / send notification / call another service
+
+# Important Lambda components
+Function	    Your application code
+Runtime	        Environment that executes your code
+Handler	        Entry point of your function
+Trigger	        Event that invokes Lambda
+Execution role	IAM role that gives Lambda permissions
+Memory	        Memory allocated to the function
+Timeout	        Maximum execution duration
+Env variables	Configuration values
+Layers	        Reusable libraries and dependencies
+Concurrency	    Number of simultaneous executions
+Ver	Published   immutable version of a function
+Alias	        Named pointer to a Lambda version
+DLQ	            Dest for certain failed async events
+Destinations	Routes asynchronous invocation outcomes
+
+# What is a Lambda handler?
+The handler is the entry point of your function.
+
+def lambda_handler(event, context):
+    name = event.get("name", "User")
+
+    return {
+        "statusCode": 200,
+        "body": f"Hello {name}"
+    }
+
+- event: Contains incoming event data.
+- context: Contains information about the execution environment and invocation.
+- lambda_handler: Function AWS invokes.
+
+# What is an execution role?
+Lambda needs permission to access other AWS services.
+
+For example, if Lambda needs to read an image from S3, it requires appropriate S3 permissions.
+
+You create an IAM role and attach it to Lambda.
+
+The role might have:
+- s3:GetObject
+- s3:PutObject
+- CloudWatch logging permissions
+Lambda assumes this role when executing.
+
+Important: Don't store AWS access keys inside your Lambda code. Use IAM execution roles.
+
+# Lambda important concepts
+A. Cold Start
+
+When a Lambda function is invoked and an execution environment must be initialized, additional startup time is required.
+
+This is called a cold start.
+
+B. Warm Start
+
+When an existing execution environment is reused, initialization can be avoided.
+
+This is called a warm start.
+
+C. Concurrency
+
+Concurrency means the number of Lambda executions running simultaneously.
+
+If 100 users invoke a Lambda function at approximately the same time, Lambda can run multiple execution environments concurrently.
+
+D. Provisioned Concurrency
+
+You can pre-initialize execution environments to reduce cold-start latency.
+
+E. Reserved Concurrency
+
+You can reserve a concurrency allocation for a function and use it to limit its maximum concurrent executions.
+
+# Lambda Layers
+
+Layers allow you to package shared libraries and dependencies separately from your function code.
+
+Example: Multiple Python Lambda functions can use the same shared library layer.
+
+# Lambda limitations
+
+Feature	                    Lambda limit
+Maximum execution timeout	15 minutes
+Memory	                    128 MB to 10,240 MB
+Deployment package(ZIP)	    50 MB compressed
+Deployment package (unzip)	250 MB
+Temporary storage /tmp	    512 MB to 10,240 MB
+
+# When should you use Lambda?
+- Background processing.
+- File processing.
+- API backends.
+- Scheduled jobs.
+- Automated AWS resource operations.
+- Event-driven workflows.
+- Notifications and integrations.
+
+# Real-time example: auto-generate thumbnails when an image is uploaded to S3
+
+A user uploads a photo to an S3 bucket (my-app-uploads). Lambda triggers automatically, resizes the image, and saves a thumbnail to another bucket (my-app-thumbnails). You run no servers and pay only when images arrive.
+
+# Pillow layer
+a Pillow layer means adding the Python Pillow library to your Lambda function so that it can process images.
+
+Pillow is a Python image-processing library (a fork of PIL).
+
+Python doesn't include Pillow by default. So, you need to install it and make it available to Lambda.
+
+# What is a Lambda Layer?
+A Lambda Layer is a ZIP package containing additional libraries, dependencies, or other files that your Lambda function needs.
+
+Instead of installing Pillow separately inside every Lambda function, you can create one layer and reuse it across multiple Lambda functions.
+
+# asynchronous invocation and synchronous invocation
+
+- The service calling Lambda waits until Lambda finishes execution and returns the result.
+In simple words: Request → Wait → Response.
+
+aws lambda invoke \
+  --function-name photo \
+  --invocation-type RequestResponse \
+  response.json
+
+- RequestResponse means synchronous invocation.
+- The caller waits for Lambda's response.
+- Lambda returns the execution result.
+Common synchronous invocation sources:
+- API Gateway
+- Application Load Balancer
+- AWS SDK
+- AWS CLI
+
+
+- The calling service sends an event to Lambda and doesn't wait for the function to finish processing.
+
+In simple words: Request → Accepted → Process later.
+aws lambda invoke \
+  --function-name photo \
+  --invocation-type Event \
+  response.json
+
+- Event means asynchronous invocation.
+- Lambda accepts the event and queues it.
+- The caller doesn't wait for execution to finish.
+Common asynchronous invocation sources:
+- Amazon S3 event notifications
+- Amazon SNS
+- Amazon EventBridge
+- AWS SDK using asynchronous invocation.
+
+
+Feature	          Synchronous	        Asynchronous
+Invocation type	  RequestResponse	    Event
+Caller waits?	  Yes	                No
+Response	      Execution result	    Acceptance response
+Processing	      waits for completion	Queued for processing
+Retry mechanism	  caller retries        Lambda retries
+Example	          API Gateway	        S3 event notification
+
+# What happens when asynchronous Lambda fails?
+If your Lambda execution fails with an error, Lambda can retry the asynchronous event up to two additional times.
+
+# Dead-letter queue: None
+
+If configured, a DLQ can receive events that Lambda cannot successfully process after its retry policy.
+
+You can also configure an asynchronous on-failure destination, which supports richer failure records.
+
