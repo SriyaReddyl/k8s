@@ -1,0 +1,7 @@
+# GatewayAPI
+Envoy Gateway	     envoy-gateway-system	kubectl get pods -n envoy-gateway-system
+Istio	             istio-system	        kubectl get pods -n istio-system
+NGINX Gateway Fabric nginx-gateway	        kubectl get pods -n nginx-gateway
+Cilium	             kube-system	        kubectl get pods -n kube-system -l k8s-app=cilium
+Kong	             kong	                kubectl get pods -n kong
+Traefik	             traefik	            kubectl get pods -n traefik

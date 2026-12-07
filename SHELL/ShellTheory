@@ -1,0 +1,196 @@
+After connecting, you see something like:
+ubuntu@ip-192-168-1-10:~$
+
+This is your terminal prompt.
+
+Now suppose you execute:
+mkdir devops
+
+A directory named devops gets created.
+
+But think about this:
+- How does Linux understand the command?
+- Who reads the command?
+- Who executes the operation?
+- How does the result come back to you?
+
+To understand this, you need to understand four components.
+
+# A. Terminal
+A terminal is the interface through which you interact with the Linux system.
+
+It accepts your keyboard input and displays output.
+
+Examples:
+- Ubuntu Terminal
+- Windows Terminal
+- PuTTY
+- VS Code integrated terminal
+
+Think of a terminal as a communication window.
+
+# B. Shell
+A Shell is a command interpreter.
+
+It reads the commands you type, interprets their syntax, expands variables, and executes commands.
+
+- For example:
+NAME="Sriya"
+echo "$NAME"
+
+The shell understands that:
+- NAME="Sriya" is a variable assignment.
+- $NAME means access the variable's value.
+- echo should display that value.
+Output:
+Sriya
+
+So, the shell is responsible for interpreting your commands.
+
+# C. Linux Kernel
+The kernel is the core of the operating system.
+
+It manages:
+- CPU scheduling
+- Memory
+- Processes
+- Filesystems
+- Hardware
+- Networking
+- System resources
+
+When you execute:
+mkdir devops
+
+The mkdir program requests the necessary filesystem operation from the kernel through system calls.
+
+The kernel performs the operation and returns the result.
+
+# D. Commands and utilities
+Commands such as ls, mkdir, cp, grep and df are programs or utilities that perform specific operations.
+
+For example:
+ls
+
+# The shell generally searches for the executable using directories listed in $PATH, starts the program, and displays its output.
+
+Some commands, such as cd, are built into Bash itself. This is because changing the current directory of a separate child process would not change the directory of your interactive shell.
+
+# What is a Shell?
+
+A Shell is a command-line interpreter that provides an interface between the user and the operating system. It accepts commands, interprets them and facilitates their execution.
+
+What are the different types of Shells?
+Linux supports multiple shells. They have different features and syntax.
+
+Shell	                    Full name	                 Description
+sh	                        Bourne Shell	             Traditional Unix shell
+Bash	                    Bourne Again Shell	         Popular Linux shell
+Zsh	                        Z Shell	                     Extended interactive shell
+Ksh	                        Korn Shell	                 Unix shell with scripting features
+Fish	                    Friendly Interactive Shell	 User-friendly interactive shell
+
+
+1. sh – Bourne Shell
+The original Bourne shell was developed for Unix.
+It is associated with traditional shell scripting and portability.
+POSIX defines a standard shell language, and many systems provide a compatible /bin/sh.
+
+2. Bash – Bourne Again Shell
+Bash is an enhanced shell based on the Bourne shell.
+
+It supports:
+- Variables
+- Arrays
+- Functions
+- Loops
+- Conditions
+- Command substitution
+- Arithmetic expansion
+- Job control
+It is widely used in Linux administration and DevOps automation.
+
+
+# What exactly is Bash?
+Bash stands for Bourne Again Shell.
+
+It is both:
+1. An interactive command-line shell.
+2. A scripting language interpreter.
+
+- Interactive usage
+
+You enter commands one by one:
+pwd
+date
+hostname
+whoami
+
+Every command executes individually.
+
+- Scripting usage
+
+You put multiple commands into one file:
+#!/bin/bash
+
+echo "Server Information"
+pwd
+date
+hostname
+whoami
+
+Then execute:
+bash server-info.sh
+
+Now all commands execute together.
+This is automation.
+
+# Why is Bash important for DevOps?
+Imagine you manage 20 Linux servers.
+
+Every day you need to:
+- Check disk usage.
+- Check memory usage.
+- Check running services.
+- Find large log files.
+- Restart failed services.
+- Take backups.
+Doing these operations manually on every server is time-consuming.
+
+Instead, write one script and automate the process.
+
+# What is Shell Scripting?
+Shell scripting is the process of writing multiple shell commands inside a file so that they can be executed automatically in sequence.
+
+- Bash understands Bash syntax.
+- Zsh understands Zsh syntax.
+- Fish understands Fish syntax.
+- Sh understands POSIX shell syntax.
+Each shell has its own rules and syntax.
+
+# Shebang :
+
+#!/bin/bash
+
+This tells Linux:
+"When this script is executed directly, use Bash."
+
+For example:
+./test.sh
+Linux reads the shebang and selects Bash.
+
+# But what if you explicitly specify the interpreter?
+fish test.sh
+
+Even if the first line says:
+#!/bin/bash
+
+Fish will execute the file because you explicitly requested Fish.
+
+The shebang does not override your explicit interpreter choice.
+
+However, the script's syntax must be compatible with the interpreter you actually use.
+
+
+
+

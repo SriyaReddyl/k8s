@@ -1,0 +1,21 @@
+Shell = the general idea of "a program that takes your typed commands and runs them"
+Bash = one specific shell, like how "English" is one specific language
+
+So:
+Shell script = a file of commands for any shell
+Bash script = a file of commands for bash shell only
+
+Every bash script is a shell script.
+But not every shell script is a bash script.
+
+File	      First line	Runs with
+backup.sh	  #!/bin/bash	bash
+backup.sh	  #!/bin/sh	    sh
+
+Both files are named .sh, but they use different shells because of the shebang.
+
+Linux doesn't even need .sh. A file named backup with #!/bin/bash inside will run the same way.
+
+People still use .sh so it's easy to recognize the file as a script.
+There is no special .bash extension that people commonly use, so stick with .sh.
+

@@ -1,0 +1,133 @@
+1. Variables in Bash
+1.1  What is a variable?
+A variable is a named storage location used to store a value so that we can reuse it whenever required.
+
+Think about a real DevOps scenario.
+
+Suppose you are building a Docker image. You need the image name in multiple commands.
+
+Without variables:
+docker build -t myapp:v1 .
+docker run myapp:v1
+docker push myapp:v1
+
+What if tomorrow the image version changes to v2?
+
+You need to modify all three commands.
+
+Instead, use a variable:
+IMAGE_NAME="myapp:v1"
+
+docker build -t "$IMAGE_NAME" .
+docker run "$IMAGE_NAME"
+docker push "$IMAGE_NAME"
+
+Now you only need to update the variable once.
+
+That's why variables are useful in automation.
+--------------------------------------------------------------------------
+2. How to declare a variable?
+Syntax:
+VARIABLE_NAME="value"
+
+Example:
+NAME="Sriya"
+ROLE="DevOps Engineer"
+COMPANY="VividMinds"
+EXPERIENCE=3
+
+To access a variable, use $:
+echo "$NAME"
+echo "$ROLE"
+echo "$COMPANY"
+echo "$EXPERIENCE"
+
+Output:
+Sriya
+DevOps Engineer
+VividMinds
+3
+--------------------------------------------------------------------------
+3. Why no spaces around =?
+Correct:
+NAME="Sriya"
+
+Incorrect:
+NAME = "Sriya"
+
+Bash interprets spaces as separators. The second example is treated as an attempt to execute a command named NAME.
+
+Remember this rule for interviews.
+--------------------------------------------------------------------------
+4. What is the difference between $NAME and ${NAME}?
+Both access a variable.
+NAME="Sriya"
+
+echo "$NAME"
+echo "${NAME}"
+
+Both print:
+Sriya
+
+But curly braces are useful when combining variables with other text.
+
+Example:
+NAME="Sriya"
+
+echo "${NAME}Reddy"
+
+Output:
+SriyaReddy
+
+Without curly braces:
+echo "$NAMEReddy"
+
+Bash searches for a variable called NAMEReddy, not NAME.
+--------------------------------------------------------------------------
+5. Single quotes vs Double quotes
+This is very important.
+NAME="Sriya"
+echo "Hello $NAME"
+echo 'Hello $NAME'
+
+Output:
+Hello Sriya
+Hello $NAME
+
+Why?
+- Double quotes allow variable expansion.
+- Single quotes preserve the content literally.
+In DevOps scripts, double quotes are generally a good default when expanding variables.
+
+For example:
+LOG_DIR="/var/log/myapp"
+
+mkdir -p "$LOG_DIR"
+
+Quoting protects paths containing spaces and prevents unwanted word splitting and pathname expansion.
+
+--> the LOG_DIR holds a values (a path)
+--> mkdir makes directory mentioned in LOG_DIR
+--> -p : when we already have that path the script gives error, to not to get that error we use -p
+
+-p = "make the whole path, and don't complain if it's already there."
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+
+# Types of Variables
+Bash doesn't require you to declare data types like Python, Java or C.
+
+For example:
+NAME="Sriya"
+AGE=26
+PORT=8080
+
+Bash variables are generally strings, but Bash can perform integer arithmetic in arithmetic contexts.
+
+1. User-defined variables
+These are variables that you create.
+APP_NAME="Caddie"
+ENVIRONMENT="production"
+PORT=8080
+--------------------------------------------------------------------------
+2. 
