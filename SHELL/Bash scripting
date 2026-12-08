@@ -130,4 +130,219 @@ APP_NAME="Caddie"
 ENVIRONMENT="production"
 PORT=8080
 --------------------------------------------------------------------------
-2. 
+2. Environment variables
+Environment variables are passed to child processes when exported.
+Some common examples:
+Variable	Purpose
+$HOME	User's home directory
+$USER	Current username
+$PATH	Executable search paths
+$SHELL	Configured login shell
+$PWD	Current working directory
+
+# How to create an environment variable?
+export APP_ENV="production"
+
+Now a child process can access it.
+
+For example:
+export APP_ENV="production"
+bash -c 'echo "$APP_ENV"'
+
+- Your terminal is a room. When you write name="Ravi", you're writing a note and sticking it on the wall of that room. Anyone inside the room can read it.
+
+When you run a program (like python app.py), that program gets its own separate room. It can't see the notes on your wall.
+
+export means: "make a copy of this note and hand it to every new room I open."
+
+name="Ravi"
+echo $name
+Prints Ravi. Works, because you're in the same room.
+
+bash -c 'echo $name'
+Prints nothing (empty line). The new room can't see your note.
+
+export name="Ravi"
+bash -c 'echo $name'
+
+Prints Ravi. Now the new room got a copy.
+
+Remember just this:
+name="Ravi" → only your current terminal knows it
+export name="Ravi" → your terminal and any program you start from it know it
+
+My question is if we can just use name="ravi" in new room and print it right ?
+name="ravi"
+echo "hello $name"
+
+This works because both lines run in the same room (the same shell). echo is just reading the note you stuck on the wall a moment ago, so no export is needed.
+
+The only time it breaks is when the second line runs in a different process:
+name="ravi"
+bash -c 'echo "hello $name"'
+
+Prints hello  (empty), because bash -c starts a new room.
+
+So the rule stays the same:
+
+Same shell uses the variable → name="ravi" is enough
+Another program or script needs it → use export
+
+NOTE :: :: bash -c starts a new room 
+-----------------------------------------------------------------------------------------------
+3. Read-only variables
+Sometimes you don't want a variable's value to change
+
+name="ravi"
+name="sriya"
+echo "Hi $name"
+Prints : Hi sriya
+
+readonly name="ravi"
+name="sriya"
+echo "Hi $name"
+Prints : Hi ravi :: because we are using readonly for ravi
+-----------------------------------------------------------------------------------------------
+4. Input using read
+Until now, we have assigned values manually.
+But in real scripts, we often need to accept input from users.
+For this, Bash provides the read command.
+
+#!/bin/bash
+echo "Enter your name:"
+read NAME
+echo "Welcome $NAME"
+
+Enter your name:
+Sriya
+Welcome Sriya
+
+# Using read -p
+Instead of writing two commands:
+echo "Enter your name:"
+read NAME
+
+You can write:
+read -p "Enter your name: " NAME
+
+Can we use same variable names in one room/ one script
+#!/bin/bash
+
+echo "Enter your name:"
+read NAME
+echo "Welcome $NAME"
+
+read -p "Enter your name: " NAME
+echo "Hi $NAME"
+
+output : Enter your name: sriya
+         Welcome sriya
+         Enter your name: susuu
+         Hi susuu
+-----------------------------------------------------------------------------------------------
+5. Output using echo and printf
+\\ echo
+Used to print messages and variable values.
+
+\\ printf
+printf is used for formatted output.
+
+NAME="Sriya"
+AGE=26
+printf "Name: %s\n" "$NAME"
+printf "Age: %d\n" "$AGE"
+
+Output:
+    Name: Sriya
+    Age: 26
+
+Understand these format specifiers:
+Specifier	Meaning
+%s	        String
+%d	        Integer
+%f	        Floating-point number
+\n	        New line
+\t	        Tab
+
+Difference between echo and printf?
+echo is commonly used for simple output, whereas printf provides more predictable and controlled formatting.
+-----------------------------------------------------------------------------------------------
+6. Arithmetic operations
+Bash supports arithmetic expansion using:
+$((expression))
+
+A=10
+B=5
+echo "The answer is $((A+B))"
+
+The answer is 15
+
+echo $((A+B))  # Addition
+echo $((A-B))  # Subtraction
+echo $((A*B))  # Multiplication
+echo $((A/B))  # Division
+echo $((A%B))  # Modulus
+
+What is modulus?
+Modulus returns the remainder after division.
+
+Modulus operation is used to check even and odd :
+NUMBER=10
+
+if [ $((NUMBER % 2)) -eq 0 ]
+then
+    echo "Even"
+else
+    echo "Odd"
+fi
+-----------------------------------------------------------------------------------------------
+7. Command Substitution
+This is one of the most useful concepts for DevOps engineers.
+It allows you to execute a Linux command and capture its output into a variable.
+SYNTAX : VARIABLE=$(command)
+
+CURRENT_DATE=$(date)
+echo "$CURRENT_DATE"
+
+# What happens internally?
+Bash executes date.
+date produces output.
+Bash captures that output.
+The output is stored in CURRENT_DATE.
+You can reuse the variable.
+
+HOST=$(hostname)
+echo "Server name: $HOST"
+
+DISK_USAGE=$(df -h /)
+echo "$DISK_USAGE"
+
+# You can also capture only the disk usage percentage:
+DISK=$(df -P / | awk 'NR==2 {print $5}')
+echo "$DISK"
+
+Output will look something like:
+42%
+-----------------------------------------------------------------------------------------------
+8. Important commands to practise today
+Command	         What it does
+pwd	             Displays current directory
+ls	             Lists files
+cd	             Changes directory
+mkdir	         Creates directory
+touch	         Creates an empty file
+cat	             Displays file content
+cp	             Copies files
+mv	             Moves or renames files
+rm	             Removes files
+date	         Displays date and time
+hostname	     Displays hostname
+whoami	         Displays current user
+df -h	         Displays disk usage
+free -h	         Displays memory usage
+uptime	         Displays system uptime
+grep             Search for specific text
+
+
+
+
