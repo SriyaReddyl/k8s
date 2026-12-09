@@ -89,10 +89,12 @@ This is very important.
 NAME="Sriya"
 echo "Hello $NAME"
 echo 'Hello $NAME'
+echo Hello $NAME
 
 Output:
 Hello Sriya
 Hello $NAME
+Hello Sriya
 
 Why?
 - Double quotes allow variable expansion.
@@ -149,6 +151,7 @@ For example:
 export APP_ENV="production"
 bash -c 'echo "$APP_ENV"'
 
+- without that single quot the output is not printed && Those double quots arround var are not mandatory
 - Your terminal is a room. When you write name="Ravi", you're writing a note and sticking it on the wall of that room. Anyone inside the room can read it.
 
 When you run a program (like python app.py), that program gets its own separate room. It can't see the notes on your wall.
@@ -223,7 +226,7 @@ echo "Enter your name:"
 read NAME
 
 You can write:
-read -p "Enter your name: " NAME
+read -p "Enter your name: " NAME (here echo is not required)
 
 Can we use same variable names in one room/ one script
 #!/bin/bash
@@ -342,6 +345,36 @@ df -h	         Displays disk usage
 free -h	         Displays memory usage
 uptime	         Displays system uptime
 grep             Search for specific text
+--------------------------------------------------------------------------
+# Handle division by zero
+
+Currently, if the user enters 0 as the second number, your script will fail
+so use if else condition
+
+$(( ))	$( )
+Arithmetic expansion	Command substitution
+
+Does Bash support decimal arithmetic directly using $(( ))?
+No. It supports integer arithmetic. Use tools such as bc for decimal calculations.
+
+
+- echo $APP_NAME: Bash splits the value into separate words (caddie and api).
+- echo "$APP_NAME": Bash preserves the value as one argument (caddie api).
+
+We use double quotes around variables to prevent word splitting and pathname expansion. This ensures that values containing spaces are treated as a single argument when passed to commands
+
+Give executable permission:
+chmod +x script.sh
+
+export is used to make a shell variable available as an environment variable to child processes. For example, we can define application configuration in a parent shell and pass it to child scripts without hardcoding the values
+
+Normal shell variable
+A normal shell variable is created and used within the current shell.
+
+Environment variable
+An environment variable is a variable exported by the shell and passed to child processes.
+
+- readonly is used to declare a variable whose value cannot be modified or unset after declaration. It helps protect important configuration values from accidental changes in shell scripts
 
 
 
